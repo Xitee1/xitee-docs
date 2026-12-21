@@ -34,7 +34,7 @@ There are no tests or linters configured for this project.
 
 - **mkdocs.yml** — Central configuration: theme settings, plugins, markdown extensions
 - **docs/** — All content (markdown pages, blog posts, images, navigation)
-- **overrides/** — MkDocs Material theme partial overrides (currently only `partials/comments.html` for Giscus comments integration)
+- **overrides/** — MkDocs Material theme overrides: partials and page templates. `partials/comments.html` contains the Giscus comments: nothing is requested from giscus.app before the visitor clicks "Load comments", and the choice is not stored (`docs/javascripts/comments.js`)
 - **requirements.txt** — Python dependencies (mkdocs-material and plugins)
 - **Dockerfile** — Multi-stage build: Python builder + nginx for production serving
 

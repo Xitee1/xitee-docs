@@ -622,3 +622,20 @@
 .mc-card:not([data-mc-state="online"]) .mc-card__players {
   display: none;
 }
+
+/* Comments: notice with a button, shown until the comments are loaded */
+
+.comments-notice {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  background-color: var(--surface-color);
+  font-size: 0.7rem;
+}
+
+.md-typeset .comments-notice p {
+  margin: 0 0 0.8rem;
+}
+
+.md-typeset .comments-notice p.comments-notice__error {
+  margin: 0.8rem 0 0;
+}
