@@ -51,8 +51,8 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        
+        <link rel="stylesheet" href="../../../../../assets/external/fonts.googleapis.com/css.49ea35f2.css">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
@@ -68,6 +68,7 @@
     
     
   
+  <script src="../../../../../javascripts/consent.js"></script>
   
     
     <script type="application/ld+json">
@@ -129,6 +130,59 @@
     </div>
     
     
+  
+<aside class="consent-banner md-typeset" data-md-component="consent" aria-label="External content" tabindex="-1">
+  <div class="consent-banner__small">
+    <p>
+      Load comments<br>
+      and stats from<br>
+      Giscus, GitHub<br>
+      and mcstatus.io<br>
+      (partly non-EU)?
+      <a href="../../../../../privacy/#external-content">Details</a>
+    </p>
+    <div class="consent-banner__actions">
+      <button class="md-button" type="button" data-consent-action="accept">Accept</button>
+      <button class="md-button" type="button" data-consent-action="reject">Reject</button>
+      <button class="md-button" type="button" data-consent-action="settings" title="Settings" aria-label="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="consent-banner__settings">
+    <p>Choose what this site may load. <a href="../../../../../privacy/#external-content">Privacy policy</a></p>
+    
+      <label>
+        <input type="checkbox" name="comments" autocomplete="off">
+        <span>
+          <strong>Comments</strong>
+          <small>Sends your IP address to giscus.app and GitHub. Data may leave the EU.</small>
+        </span>
+      </label>
+    
+      <label>
+        <input type="checkbox" name="github" autocomplete="off">
+        <span>
+          <strong>GitHub stats</strong>
+          <small>Sends your IP address to GitHub. Data may leave the EU.</small>
+        </span>
+      </label>
+    
+      <label>
+        <input type="checkbox" name="minecraft" autocomplete="off">
+        <span>
+          <strong>Minecraft status</strong>
+          <small>Sends your IP address to mcstatus.io. Data may leave the EU.</small>
+        </span>
+      </label>
+    
+    <div class="consent-banner__actions">
+      <button class="md-button" type="button" data-consent-action="save">Save</button>
+      <button class="md-button" type="button" data-consent-action="open">Back</button>
+    </div>
+  </div>
+</aside>
+  
       
 
 <header class="md-header" data-md-component="header">
@@ -247,6 +301,7 @@
   
 </header>
     
+
     <div class="md-container" data-md-component="container">
       
       
@@ -2476,44 +2531,34 @@ Sending an image of a locked kiosk showing the android keyboard is a big no no, 
   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
   IN THE SOFTWARE.
 -->
-
-
 <h2 id="__comments">Comments</h2>
-<!-- Insert generated snippet here -->
-<script src="https://giscus.app/client.js" data-repo="Xitee1/xitee-docs" data-repo-id="R_kgDOOYkrEQ" data-category="Comments" data-category-id="DIC_kwDOOYkrEc4CwlOg" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async=""></script>
-
-<!-- Synchronize Giscus theme with palette -->
-<script>
-  var giscus = document.querySelector("script[src*=giscus]");
-
-  // Set palette on initial load
-  var palette = __md_get("__palette");
-  if (palette && typeof palette.color === "object") {
-    var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
-
-    // Instruct Giscus to set theme
-    giscus.setAttribute("data-theme", theme);
-  }
-
-  // Register event handlers after documented loaded
-  document.addEventListener("DOMContentLoaded", function () {
-    var ref = document.querySelector("[data-md-component=palette]");
-    ref.addEventListener("change", function () {
-      var palette = __md_get("__palette");
-      if (palette && typeof palette.color === "object") {
-        var theme =
-          palette.color.scheme === "slate" ? "transparent_dark" : "light";
-
-        // Instruct Giscus to change theme
-        var frame = document.querySelector(".giscus-frame");
-        frame.contentWindow.postMessage(
-          { giscus: { setConfig: { theme } } },
-          "https://giscus.app"
-        );
-      }
-    });
-  });
-</script>
+<div class="comments">
+  <div class="comments__placeholder" aria-hidden="true">
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__input"><span></span></div>
+  </div>
+  <div class="comments__prompt">
+    <p>
+      This allows all external content on this site from giscus.app, GitHub and mcstatus.io,
+      some outside the EU, which then receive your IP address. <a href="../../../../../privacy/">Privacy policy</a>
+    </p>
+    <button class="md-button md-button--primary" type="button" data-consent-action="accept">Accept all and load comments</button>
+  </div>
+  <p class="comments__error" role="alert">Comments could not be loaded.</p>
+  <div class="giscus" data-repo="Xitee1/xitee-docs" data-repo-id="R_kgDOOYkrEQ" data-category="Comments" data-category-id="DIC_kwDOOYkrEc4CwlOg" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-lang="en" data-loading="lazy"></div>
+</div>
+<script src="../../../../../javascripts/comments.js"></script>
 
       
     </article>
@@ -2530,13 +2575,12 @@ Sending an image of a locked kiosk showing the android keyboard is a big no no, 
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
+  Made with
+  <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">Material for MkDocs</a>
+</div>
+<div class="md-copyright footer-links">
+  <a href="../../../../../privacy/">Privacy policy</a>
+  <button type="button" data-consent-action="open">Privacy settings</button>
 </div>
       
     </div>

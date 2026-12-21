@@ -622,3 +622,306 @@
 .mc-card:not([data-mc-state="online"]) .mc-card__players {
   display: none;
 }
+
+/* Minecraft card: the name is the link and covers the whole card, so the notice
+   can contain a button */
+
+.mc-card {
+  position: relative;
+}
+
+.md-typeset .mc-card__link {
+  color: inherit;
+}
+
+.mc-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* External content: banner, notices without consent, link in the footer.
+   data-consent and data-consent-banner are set by javascripts/consent.js */
+
+:root:not([data-consent~="github"]) [data-consent-only="github"],
+:root:not([data-consent~="minecraft"]) [data-consent-only="minecraft"],
+:root[data-consent~="minecraft"] .consent-notice {
+  display: none;
+}
+
+/* Narrow and tall, so that it fits into the margin beside the content on wide windows
+   and covers as little as possible on narrow ones. As wide as its longest line of text.
+   Below the header and the mobile navigation (z-index 4 and 5). */
+.consent-banner {
+  display: none;
+  position: fixed;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  width: max-content;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  outline: none;
+  background-color: var(--surface-color);
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.35);
+}
+
+:root[data-consent-banner] .consent-banner {
+  display: block;
+}
+
+.md-typeset.consent-banner p {
+  margin: 0 0 0.4rem;
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+
+.consent-banner__small p a {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.consent-banner__actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-auto-rows: 1fr;
+  gap: 0.3rem;
+}
+
+.consent-banner__actions [data-consent-action="accept"] {
+  grid-column: 1 / -1;
+}
+
+/* Square: as wide as the buttons are high */
+.md-typeset .consent-banner__actions .md-button[data-consent-action="settings"] {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  padding: 0;
+}
+
+.consent-banner__actions svg {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: currentColor;
+}
+
+.md-typeset .consent-banner__actions .md-button {
+  padding: 0.15rem 0.2rem;
+  border-width: 0.05rem;
+  border-radius: var(--radius);
+  font-size: 0.6rem;
+  text-align: center;
+}
+
+/* Settings: larger, may cover the content because the visitor opened it */
+
+:root[data-consent-banner="small"] .consent-banner__settings,
+:root[data-consent-banner="settings"] .consent-banner__small {
+  display: none;
+}
+
+:root[data-consent-banner="settings"] .consent-banner {
+  width: 16rem;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - 1rem);
+  padding: 0.8rem;
+  overflow-y: auto;
+}
+
+.md-typeset .consent-banner__settings p {
+  font-size: 0.7rem;
+}
+
+.consent-banner__settings label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.consent-banner__settings input {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .consent-banner__settings small {
+  display: block;
+  font-size: 0.6rem;
+  color: var(--md-default-fg-color--light);
+  opacity: 1;
+}
+
+.consent-banner__settings .consent-banner__actions {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0.5rem;
+}
+
+.md-typeset .consent-banner__settings .md-button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+}
+
+.consent-notice {
+  font-size: 0.65rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+}
+
+.consent-notice button {
+  color: var(--md-typeset-a-color);
+  cursor: pointer;
+}
+
+.consent-notice button:hover,
+.consent-notice button:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+/* Clickable above the link that covers the card */
+.mc-card .consent-notice button {
+  position: relative;
+}
+
+.mc-status > .consent-notice {
+  padding: 0.6rem 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.footer-links button {
+  color: var(--md-footer-fg-color--light);
+  cursor: pointer;
+}
+
+.footer-links button:hover,
+.footer-links button:focus-visible {
+  color: var(--md-footer-fg-color);
+}
+
+/* Comments: placeholder with the layout of Giscus. The prompt, the error message and
+   the comments share its grid cell, so the page does not jump when they are loaded.
+   data-comments-state is set by javascripts/comments.js */
+
+.comments {
+  display: grid;
+}
+
+.comments > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.comments__placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.comments__placeholder span {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.comments__item {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: var(--radius);
+}
+
+.comments__item .comments__avatar {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+}
+
+.comments__item .comments__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.45rem;
+  background: none;
+}
+
+.comments__lines > span {
+  width: 92%;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.comments__lines > :first-child {
+  width: 6rem;
+  height: 0.6rem;
+}
+
+.comments__lines > :last-child {
+  width: 65%;
+}
+
+.comments__input {
+  height: 4.5rem;
+  padding: 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: var(--radius);
+}
+
+.comments__input > span {
+  display: block;
+  width: 5rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.comments__prompt,
+.comments__error {
+  z-index: 1;
+  place-self: center;
+  max-width: min(21rem, 100% - 1.2rem);
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  background-color: var(--surface-color);
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.35);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.md-typeset .comments__prompt p {
+  margin: 0 0 0.7rem;
+}
+
+:root[data-consent~="comments"] .comments__prompt,
+.comments:not([data-comments-state="error"]) .comments__error {
+  display: none;
+}
+
+/* Keeps its space, because Giscus is less tall while it loads the comments */
+.comments[data-comments-state="loaded"] .comments__placeholder {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comments[data-comments-state="loading"] .comments__placeholder {
+    animation: comments-loading 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes comments-loading {
+  to {
+    opacity: 0.5;
+  }
+}
