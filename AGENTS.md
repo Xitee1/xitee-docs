@@ -51,6 +51,7 @@ There are no tests or linters configured for this project.
 - **git-revision-date-localized** — "Last updated" timestamps from git history; requires full git history (`fetch-depth: 0` in CI)
 - **blog** — Built-in MkDocs Material blog plugin
 - **glightbox** — Image lightbox viewer
+- **privacy** — Downloads external assets (Google Fonts, images) during the build and serves them from this site; giscus.app is excluded because its script only works from there. Also opens external links in a new tab
 
 ### Deployment
 
