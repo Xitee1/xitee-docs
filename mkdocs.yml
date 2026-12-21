@@ -57,10 +57,12 @@ repo_name: Xitee1/xitee-docs
 
 plugins:
   - search
-  # Only used to open external links in a new tab (with rel="noopener");
-  # external assets are not downloaded
+  # Downloads external assets (Google Fonts, images) during the build and serves them
+  # from this site. Giscus is excluded because its script only works from giscus.app.
+  # Also opens external links in a new tab (with rel="noopener").
   - privacy:
-      assets: false
+      assets_exclude:
+        - giscus.app/*
       links_attr_map:
         target: _blank
   - blog
