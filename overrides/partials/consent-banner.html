@@ -1,0 +1,43 @@
+{#- Banner to choose which external content is loaded, controlled by javascripts/consent.js.
+    data-md-component="consent" makes the theme check the choice before it loads the
+    repository data in the header. -#}
+{% set parts = [
+  ("comments", "Comments", "giscus.app and GitHub"),
+  ("github", "GitHub stats", "GitHub"),
+  ("minecraft", "Minecraft status", "mcstatus.io"),
+] %}
+<aside class="consent-banner md-typeset" data-md-component="consent" aria-label="External content" tabindex="-1">
+  <div class="consent-banner__small">
+    <p>
+      Load comments<br>
+      and stats from<br>
+      Giscus, GitHub<br>
+      and mcstatus.io<br>
+      (partly non-EU)?
+      <a href="{{ 'privacy/' | url }}#external-content">Details</a>
+    </p>
+    <div class="consent-banner__actions">
+      <button class="md-button" type="button" data-consent-action="accept">Accept</button>
+      <button class="md-button" type="button" data-consent-action="reject">Reject</button>
+      <button class="md-button" type="button" data-consent-action="settings" title="Settings" aria-label="Settings">
+        {% include ".icons/material/tune.svg" %}
+      </button>
+    </div>
+  </div>
+  <div class="consent-banner__settings">
+    <p>Choose what this site may load. <a href="{{ 'privacy/' | url }}#external-content">Privacy policy</a></p>
+    {% for name, title, services in parts %}
+      <label>
+        <input type="checkbox" name="{{ name }}" autocomplete="off">
+        <span>
+          <strong>{{ title }}</strong>
+          <small>Sends your IP address to {{ services }}. Data may leave the EU.</small>
+        </span>
+      </label>
+    {% endfor %}
+    <div class="consent-banner__actions">
+      <button class="md-button" type="button" data-consent-action="save">Save</button>
+      <button class="md-button" type="button" data-consent-action="open">Back</button>
+    </div>
+  </div>
+</aside>

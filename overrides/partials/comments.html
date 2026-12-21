@@ -20,57 +20,49 @@
   IN THE SOFTWARE.
 -->
 
+{#- Comments are loaded from giscus.app only if they are allowed (javascripts/consent.js).
+    javascripts/comments.js reads the Giscus settings from the data attributes. Until the
+    comments are loaded, a placeholder with the layout of Giscus stands in their place. -#}
 {% if page.meta.comments %}
 <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
-<!-- Insert generated snippet here -->
-<script
-  src="https://giscus.app/client.js"
-  data-repo="Xitee1/xitee-docs"
-  data-repo-id="R_kgDOOYkrEQ"
-  data-category="Comments"
-  data-category-id="DIC_kwDOOYkrEc4CwlOg"
-  data-mapping="pathname"
-  data-strict="1"
-  data-reactions-enabled="1"
-  data-emit-metadata="0"
-  data-input-position="bottom"
-  data-theme="preferred_color_scheme"
-  data-lang="en"
-  data-loading="lazy"
-  crossorigin="anonymous"
-  async
-></script>
-
-<!-- Synchronize Giscus theme with palette -->
-<script>
-  var giscus = document.querySelector("script[src*=giscus]");
-
-  // Set palette on initial load
-  var palette = __md_get("__palette");
-  if (palette && typeof palette.color === "object") {
-    var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
-
-    // Instruct Giscus to set theme
-    giscus.setAttribute("data-theme", theme);
-  }
-
-  // Register event handlers after documented loaded
-  document.addEventListener("DOMContentLoaded", function () {
-    var ref = document.querySelector("[data-md-component=palette]");
-    ref.addEventListener("change", function () {
-      var palette = __md_get("__palette");
-      if (palette && typeof palette.color === "object") {
-        var theme =
-          palette.color.scheme === "slate" ? "transparent_dark" : "light";
-
-        // Instruct Giscus to change theme
-        var frame = document.querySelector(".giscus-frame");
-        frame.contentWindow.postMessage(
-          { giscus: { setConfig: { theme } } },
-          "https://giscus.app"
-        );
-      }
-    });
-  });
-</script>
+<div class="comments">
+  <div class="comments__placeholder" aria-hidden="true">
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__item">
+      <span class="comments__avatar"></span>
+      <span class="comments__lines"><span></span><span></span><span></span></span>
+    </div>
+    <div class="comments__input"><span></span></div>
+  </div>
+  <div class="comments__prompt">
+    <p>
+      This allows all external content on this site from giscus.app, GitHub and mcstatus.io,
+      some outside the EU, which then receive your IP address. <a href="{{ 'privacy/' | url }}">Privacy policy</a>
+    </p>
+    <button class="md-button md-button--primary" type="button" data-consent-action="accept">Accept all and load comments</button>
+  </div>
+  <p class="comments__error" role="alert">Comments could not be loaded.</p>
+  <div
+    class="giscus"
+    data-repo="Xitee1/xitee-docs"
+    data-repo-id="R_kgDOOYkrEQ"
+    data-category="Comments"
+    data-category-id="DIC_kwDOOYkrEc4CwlOg"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-lang="en"
+    data-loading="lazy"
+  ></div>
+</div>
+<script src="{{ 'javascripts/comments.js' | url }}"></script>
 {% endif %}

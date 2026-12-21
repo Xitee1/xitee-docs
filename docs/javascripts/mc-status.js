@@ -1,7 +1,8 @@
 // Fill the Minecraft server status boxes (status box on the Minecraft page, card on
 // the home page) with live data from the mcstatus.io API: state, players and version.
 // Refreshed every 60 seconds while the page is visible; the API caches its answers
-// for 60 seconds as well. Also handles the buttons that copy the server address.
+// for 60 seconds as well. Only if the Minecraft status is allowed (javascripts/consent.js).
+// Also handles the buttons that copy the server address.
 (() => {
   const API = "https://api.mcstatus.io/v2/status/java/";
   const REFRESH_INTERVAL = 60 * 1000;
@@ -53,7 +54,7 @@
     );
   }
 
-  if (addresses.length > 0) {
+  if (addresses.length > 0 && document.documentElement.matches('[data-consent~="minecraft"]')) {
     refresh();
     setInterval(() => {
       if (!document.hidden) refresh();

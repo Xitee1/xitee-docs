@@ -14,16 +14,17 @@ hide:
   </div>
   <div class="mc-status" data-mc-status="mc.xitma.de">
     <div class="mc-status__header">Server status</div>
+--8<-- "overrides/partials/consent-notice.html"
     <dl class="mc-status__rows">
-      <div class="mc-status__row">
+      <div class="mc-status__row" data-consent-only="minecraft">
         <dt>Status</dt>
         <dd class="mc-status__state" data-mc-field="status">–</dd>
       </div>
-      <div class="mc-status__row">
+      <div class="mc-status__row" data-consent-only="minecraft">
         <dt>Players online</dt>
         <dd data-mc-field="players">–</dd>
       </div>
-      <div class="mc-status__row">
+      <div class="mc-status__row" data-consent-only="minecraft">
         <dt>Version</dt>
         <dd data-mc-field="version">–</dd>
       </div>
@@ -38,7 +39,7 @@ hide:
         </dd>
       </div>
     </dl>
-    <div class="mc-status__footer">Live via <a href="https://mcstatus.io">mcstatus.io</a> · refreshed every 60 s</div>
+    <div class="mc-status__footer" data-consent-only="minecraft">Live via <a href="https://mcstatus.io">mcstatus.io</a> · refreshed every 60 s</div>
   </div>
 </div>
 
