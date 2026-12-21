@@ -1,7 +1,10 @@
 // Fill the GitHub project cards on the home page with live repository data:
 // description, language, stars and forks. One request per repository owner,
-// the result is kept for the browser session.
+// the result is kept for the browser session. Only if GitHub stats are allowed
+// (javascripts/consent.js).
 (() => {
+  if (!document.documentElement.matches('[data-consent~="github"]')) return;
+
   const cards = [...document.querySelectorAll(".repo-card[data-repo]")];
   if (cards.length === 0) return;
 

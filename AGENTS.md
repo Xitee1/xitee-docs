@@ -34,7 +34,12 @@ There are no tests or linters configured for this project.
 
 - **mkdocs.yml** — Central configuration: theme settings, plugins, markdown extensions
 - **docs/** — All content (markdown pages, blog posts, images, navigation)
-- **overrides/** — MkDocs Material theme overrides: partials and page templates. `partials/comments.html` contains the Giscus comments: nothing is requested from giscus.app before the visitor clicks "Load comments", and the choice is not stored (`docs/javascripts/comments.js`)
+- **overrides/** — MkDocs Material theme overrides: page templates (`main.html`, `home.html`, `minecraft.html`, `blog.html`) and partials:
+    - `partials/post.html` — Blog list entry as a card
+    - `partials/comments.html` — Giscus comments and their placeholder
+    - `partials/consent-banner.html` — Banner to choose which external content is loaded
+    - `partials/consent-notice.html` — Notice in place of external content; plain HTML, also included in `docs/minecraft.md`
+    - `partials/copyright.html` — Footer with the links to the privacy policy and the privacy settings
 - **requirements.txt** — Python dependencies (mkdocs-material and plugins)
 - **Dockerfile** — Multi-stage build: Python builder + nginx for production serving
 
@@ -51,6 +56,11 @@ There are no tests or linters configured for this project.
 - **git-revision-date-localized** — "Last updated" timestamps from git history; requires full git history (`fetch-depth: 0` in CI)
 - **blog** — Built-in MkDocs Material blog plugin
 - **glightbox** — Image lightbox viewer
+
+### Privacy
+
+- Nothing may be requested from another domain before the visitor allows it. The parts `comments`, `github` and `minecraft` are allowed separately (`docs/javascripts/consent.js`). `data-consent` on `<html>` lists the allowed parts; scripts check it before a request, and `data-consent-only="<part>"` hides an element without consent.
+- `docs/privacy.md` describes every third-party request and everything stored in the browser. Update it whenever one is added, changed or removed.
 
 ### Deployment
 

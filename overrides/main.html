@@ -19,6 +19,7 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script src="{{ 'javascripts/consent.js' | url }}"></script>
   {% if page %}
     {% if page.is_homepage %}
     <script type="application/ld+json">
@@ -66,4 +67,9 @@
     </script>
     {% endif %}
   {% endif %}
+{% endblock %}
+
+{% block header %}
+  {% include "partials/consent-banner.html" %}
+  {{ super() }}
 {% endblock %}

@@ -50,6 +50,7 @@ extra:
 # Pages reachable by links only, without a navigation entry
 not_in_nav: |
   /minecraft.md
+  /privacy.md
 
 repo_url: https://github.com/Xitee1/xitee-docs
 repo_name: Xitee1/xitee-docs

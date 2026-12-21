@@ -70,8 +70,8 @@
               {% include ".icons/octicons/repo-16.svg" %}
               <span>{% if repo.owner != "Xitee1" %}<span class="repo-card__owner">{{ repo.owner }}/</span>{% endif %}{{ repo.name }}</span>
             </span>
-            <span class="repo-card__text" data-field="description"></span>
-            <span class="repo-card__meta">
+            <span class="repo-card__text" data-consent-only="github" data-field="description"></span>
+            <span class="repo-card__meta" data-consent-only="github">
               <span data-field="language" hidden><span class="repo-card__dot"></span><span data-value></span></span>
               <span data-field="stars" hidden>{% include ".icons/octicons/star-16.svg" %}<span data-value></span></span>
               <span data-field="forks" hidden>{% include ".icons/octicons/repo-forked-16.svg" %}<span data-value></span></span>
@@ -88,18 +88,19 @@
     </div>
     <div class="home-grid home-grid--projects">
       {#- State and players are filled in by javascripts/mc-status.js -#}
-      <a href="{{ 'minecraft/' | url }}" class="repo-card mc-card" data-mc-status="mc.xitma.de">
+      <div class="repo-card mc-card" data-mc-status="mc.xitma.de">
         <span class="repo-card__name">
           {% include ".icons/material/minecraft.svg" %}
-          <span>Xite SMP</span>
+          <a class="mc-card__link" href="{{ 'minecraft/' | url }}">Xite SMP</a>
         </span>
         <span class="repo-card__text">Small survival server, running since 2020.</span>
         <span class="repo-card__meta">
-          <span class="mc-state"><span class="mc-state__dot"></span><span data-mc-field="status">–</span></span>
-          <span class="mc-card__players"><span data-mc-field="players">–</span><span>players</span></span>
+          <span class="mc-state" data-consent-only="minecraft"><span class="mc-state__dot"></span><span data-mc-field="status">–</span></span>
+          <span class="mc-card__players" data-consent-only="minecraft"><span data-mc-field="players">–</span><span>players</span></span>
           <span>mc.xitma.de</span>
         </span>
-      </a>
+        {% include "partials/consent-notice.html" %}
+      </div>
     </div>
   </section>
 {% endblock %}
